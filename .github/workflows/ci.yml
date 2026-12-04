@@ -3,7 +3,7 @@
 # Linux work on one 16 vCPU Boat VM, one Boat start per run: the static job runs on boat-xlarge and, after its checks,
 # runs the Linux vitest shards, behavior evals and the Linux packaged server smoke side by side
 # (scripts/ci-linux-lanes.mjs) instead of as GitHub-hosted jobs. Boat runs a public repository's job only for the users
-# on its allow-list (`boat ci public`) and fails any other at once, so every other run, a fork's, the nightly and manual
+# on its allow-list (`boat ci public`) and fails any other at once, so every other run, a fork's and manual
 # runs (the release lane among them), and every run while BOAT_CI is anything else run on GitHub's runners exactly as
 # before. `boat ci` and the dashboard's CI on Boat VMs tab list the Boat jobs (docs/ci.md).
 name: CI
@@ -20,10 +20,6 @@ on:
   # setting, which GitHub offers only once an organization owns the
   # repository (docs/ci.md); this trigger is what lets CI report on those runs.
   merge_group:
-  # The full lane every night on main's newest commit: every platform's shards
-  # and smokes, which pushes to main and merge groups leave out (docs/ci.md).
-  schedule:
-    - cron: "17 21 * * *"
 
 # least privilege: CI only reads the checkout, it never writes back
 permissions:
